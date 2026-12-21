@@ -1,6 +1,5 @@
 /* "Music" page: the latest single's cover, and one row per streaming
    service. Same colours and type as the start page. */
-@font-face { font-family: "Gear"; src: url("../home/fonts/Gear.ttf") format("truetype"); font-display: swap; }
 :root {
   --fog: #efe8dc;
   --ink: #c3cbd6;
@@ -27,10 +26,8 @@ a { color: inherit; text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 .music-bar { padding: calc(env(safe-area-inset-top, 0px) + 18px) clamp(16px, 3.2vw, 44px) 0; }
-.music-home {
-  display: inline-block; font-family: "Gear", var(--display); font-weight: 400; color: #a3adbb;
-  font-size: clamp(36px, 4.4vw, 60px); line-height: 1;
-}
+.music-home { display: inline-block; line-height: 0; }
+.music-logo { display: block; width: clamp(60px, 6vw, 84px); height: auto; }
 .music-main {
   width: min(100% - 32px, 440px); margin: 0 auto;
   padding: clamp(20px, 5vh, 48px) 0 calc(env(safe-area-inset-bottom, 0px) + 40px);
