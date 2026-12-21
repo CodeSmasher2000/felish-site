@@ -94,12 +94,12 @@ export const INSTAGRAM = {
   profile: "https://www.instagram.com/felishofficial/",
 };
 export const INSTAGRAM_POSTS = [
-  { url: "https://www.instagram.com/reel/DelwhaMAdHm/", image: null },
-  { url: "https://www.instagram.com/reel/DaCjBiTADM7/", image: null },
-  { url: "https://www.instagram.com/p/DSRwQdzDGQx/", image: null },
-  { url: "https://www.instagram.com/reel/DQtq5NIjA7I/", image: null },
-  { url: "https://www.instagram.com/p/DaNIBuCgBiv/", image: null },
-  { url: null, image: null }, // sixth post still to come — links to the profile for now
+  { url: "https://www.instagram.com/reel/DelwhaMAdHm/", image: "/photos/instagram/press-photo-2027.jpg" },
+  { url: "https://www.instagram.com/reel/DaCjBiTADM7/", image: "/photos/instagram/bass-on-stage.jpg" },
+  { url: "https://www.instagram.com/p/DSRwQdzDGQx/", image: "/photos/instagram/net-veil.jpg" },
+  { url: "https://www.instagram.com/reel/DQtq5NIjA7I/", image: "/photos/instagram/guitar-in-the-grass.jpg" },
+  { url: "https://www.instagram.com/p/DaNIBuCgBiv/", image: "/photos/instagram/can-i-be-sad-too-cover.jpg" },
+  { url: null, image: "/photos/instagram/yellow-stage.jpg" }, // sixth post still to come — links to the profile for now
 ];
 
 // Spotify player that opens above the glowing crystal on top of the hill.
