@@ -97,6 +97,7 @@ for (const name of ["Instagram", "Spotify", "Apple Music", "YouTube"]) {
 // Like an old screensaver: it drifts in a straight line and bounces off the
 // edges of the screen. Gold rain falls from its flat underside, and every
 // few seconds a gold thunderbolt cracks down from it and the cloud lights up.
+// Click (or tap) the cloud and it lets loose a whole storm of bolts at once.
 const GOLD_RAIN = "200, 150, 72"; // the gold of the guitar's pickguard
 const GOLD_BOLT = "#f2c46b";
 const cloud = document.querySelector(".photo");
@@ -115,7 +116,7 @@ const pos = { x: window.innerWidth * 0.55, y: window.innerHeight * 0.22 };
 const speed = window.innerWidth < 900 ? 34 : 46; // px per second
 const vel = { x: speed * 0.8, y: speed * 0.6 };
 const drops = [];
-let bolt = null; // { path: [[x,y]...], branches, life }
+const bolts = []; // { path: [[x,y]...], branches, life, big }
 let nextBolt = 3 + Math.random() * 4;
 let carry = 0;
 
@@ -123,8 +124,9 @@ function placeCloud() {
   cloud.style.translate = `${pos.x}px ${pos.y}px`;
 }
 
-function makeBolt(x, y) {
-  const bottom = Math.min(window.innerHeight - 10, y + 160 + Math.random() * window.innerHeight * 0.4);
+function makeBolt(x, y, { big = false, delay = 0 } = {}) {
+  const reach = big ? 220 + Math.random() * window.innerHeight * 0.55 : 160 + Math.random() * window.innerHeight * 0.4;
+  const bottom = Math.min(window.innerHeight - 10, y + reach);
   const path = [[x, y]];
   const branches = [];
   let cx = x;
@@ -146,8 +148,29 @@ function makeBolt(x, y) {
       branches.push(b);
     }
   }
-  return { path, branches, life: 0 };
+  return { path, branches, life: -delay, big };
 }
+
+// The storm: a burst of bolts spread along the underside of the cloud,
+// cracking down one after another, while the cloud shakes and glows.
+let stormUntil = 0;
+function storm() {
+  const w = cloud.offsetWidth;
+  const h = cloud.offsetHeight;
+  const n = 6 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < n; i++) {
+    const x = pos.x + w * (0.1 + (0.8 * (i + Math.random())) / n);
+    bolts.push(makeBolt(x, pos.y + h * 0.88, { big: true, delay: Math.random() * 0.55 }));
+  }
+  stormUntil = performance.now() + 900;
+  cloud.classList.remove("storm");
+  void cloud.offsetWidth; // restart the shake if clicked again mid-storm
+  cloud.classList.add("storm");
+  nextBolt = Math.max(nextBolt, 4); // no ordinary bolt right after the storm
+}
+cloud.addEventListener("animationend", (e) => {
+  if (e.animationName === "cloud-shake") cloud.classList.remove("storm");
+});
 
 function strokePath(pts, width) {
   sg.beginPath();
@@ -210,36 +233,44 @@ function skyTick(t) {
 
   // Thunder.
   nextBolt -= dt;
-  if (nextBolt <= 0 && !bolt) {
-    bolt = makeBolt(pos.x + w * (0.3 + Math.random() * 0.4), pos.y + h * 0.88);
+  if (nextBolt <= 0 && bolts.length === 0) {
+    bolts.push(makeBolt(pos.x + w * (0.3 + Math.random() * 0.4), pos.y + h * 0.88));
     nextBolt = 5 + Math.random() * 7;
   }
-  if (bolt) {
+  let lit = false;
+  let glow = 0;
+  for (let i = bolts.length - 1; i >= 0; i--) {
+    const bolt = bolts[i];
     bolt.life += dt;
+    if (bolt.life > 0.5) {
+      bolts.splice(i, 1);
+      continue;
+    }
+    if (bolt.life < 0) continue; // still waiting its turn in a storm
     // on – off – on, then gone
     const on = bolt.life < 0.09 || (bolt.life > 0.16 && bolt.life < 0.42);
-    cloud.classList.toggle("flash", on);
-    if (on) {
-      const fade = bolt.life > 0.16 ? 1 - (bolt.life - 0.16) / 0.26 : 1;
-      sg.save();
-      sg.globalAlpha = Math.max(0, fade);
-      sg.fillStyle = "rgba(242, 196, 107, 0.07)";
-      sg.fillRect(0, 0, W, H); // a faint gold flash over the page
-      sg.strokeStyle = GOLD_BOLT;
-      sg.shadowColor = GOLD_BOLT;
-      sg.shadowBlur = 18;
-      strokePath(bolt.path, 3);
-      for (const b of bolt.branches) strokePath(b, 1.6);
-      sg.shadowBlur = 0;
-      sg.strokeStyle = "#fff6dc";
-      strokePath(bolt.path, 1.1);
-      sg.restore();
-    }
-    if (bolt.life > 0.5) {
-      bolt = null;
-      cloud.classList.remove("flash");
-    }
+    if (!on) continue;
+    lit = true;
+    const fade = Math.max(0, bolt.life > 0.16 ? 1 - (bolt.life - 0.16) / 0.26 : 1);
+    glow = Math.max(glow, fade);
+    sg.save();
+    sg.globalAlpha = fade;
+    sg.strokeStyle = GOLD_BOLT;
+    sg.shadowColor = GOLD_BOLT;
+    sg.shadowBlur = bolt.big ? 24 : 18;
+    strokePath(bolt.path, bolt.big ? 3.6 : 3);
+    for (const b of bolt.branches) strokePath(b, 1.6);
+    sg.shadowBlur = 0;
+    sg.strokeStyle = "#fff6dc";
+    strokePath(bolt.path, bolt.big ? 1.4 : 1.1);
+    sg.restore();
   }
+  if (glow > 0) {
+    // a faint gold flash over the page, a little stronger in a storm
+    sg.fillStyle = `rgba(242, 196, 107, ${(t < stormUntil ? 0.11 : 0.07) * glow})`;
+    sg.fillRect(0, 0, W, H);
+  }
+  cloud.classList.toggle("flash", lit);
   requestAnimationFrame(skyTick);
 }
 
@@ -248,10 +279,22 @@ if (reduceMotion) {
   pos.x = window.innerWidth - cloud.offsetWidth - 40;
   pos.y = window.innerHeight * 0.18;
   placeCloud();
+  cloud.addEventListener("click", () => {
+    // No storm with reduced motion: just a short glow.
+    cloud.classList.add("flash");
+    setTimeout(() => cloud.classList.remove("flash"), 220);
+  });
 } else {
   placeCloud();
   requestAnimationFrame(skyTick);
+  cloud.addEventListener("click", storm);
 }
+cloud.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    cloud.click();
+  }
+});
 
 // ── The moon: a small, slowly turning, pixelated moon in the corner ─────
 // Drawn in two colours (ink with gold light) with ordered dithering, so it

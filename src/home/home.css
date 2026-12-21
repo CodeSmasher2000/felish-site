@@ -112,6 +112,19 @@ a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
   animation: film-grain 0.5s steps(1) infinite;
 }
 .photo.flash { filter: brightness(1.7) saturate(1.2); }
+/* Clicking the cloud sets off a storm (home.js): it shakes as the bolts hit. */
+.photo { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.photo:focus-visible { outline: none; filter: brightness(1.15); }
+.photo.storm img { animation: cloud-shake 0.7s linear, film-flicker 0.24s steps(1) infinite; }
+@keyframes cloud-shake {
+  0%, 100% { transform: scale(1.04) translate(0, 0); }
+  10% { transform: scale(1.06) translate(-4px, 2px); }
+  20% { transform: scale(1.06) translate(4px, -2px); }
+  30% { transform: scale(1.05) translate(-3px, -1px); }
+  45% { transform: scale(1.05) translate(3px, 2px); }
+  60% { transform: scale(1.05) translate(-2px, 1px); }
+  80% { transform: scale(1.04) translate(1px, -1px); }
+}
 .sky {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
   width: 100%; height: 100%;
