@@ -324,7 +324,13 @@ body {
 /* Loading screen */
 #loading-screen {
   position: fixed; inset: 0; z-index: 20; background: var(--void);
-  display: grid; place-items: center; transition: opacity 0.8s ease;
+  display: grid; place-content: center; justify-items: center; gap: 18px;
+  transition: opacity 0.8s ease;
+}
+.loader-label {
+  margin: 0; font: 400 11px/1 var(--mono); letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--muted);
+  opacity: 0; animation: fade-in 0.8s 0.4s ease forwards; /* only if it takes a moment */
 }
 #loading-screen.hidden { opacity: 0; pointer-events: none; }
 .loader {
@@ -343,6 +349,7 @@ body {
   .fade, .fade-late { animation: none; opacity: 1; transform: none; }
   .release, .release::before, .release::after, .live { animation: none; }
   .loader { animation-duration: 3s; }
+  .loader-label { animation: none; opacity: 1; }
 }
 
 /* ── "Visit my sphere?" prompt ─────────────────────────────────────────── */

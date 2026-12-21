@@ -8,10 +8,19 @@
     <title>FELISH — Space</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without holding up the first paint (the loading screen
+         shows straight away on slow phone connections). -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;600&family=Manrope:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <!-- The moon and backdrop photos start downloading right away, alongside
+         the code, instead of waiting for the 3D scene to ask for them.
+         crossorigin matches how three.js requests them, so they are reused. -->
+    <link rel="preload" as="image" href="/textures/moon.jpg" crossorigin="anonymous" fetchpriority="high" />
+    <link rel="preload" as="image" href="/textures/space-backdrop.jpg" crossorigin="anonymous" />
   </head>
   <body>
     <div id="scene"></div>
@@ -39,7 +48,10 @@
 
     <nav class="menu" id="menu" aria-label="Links"></nav>
     <div id="warp" aria-hidden="true"></div>
-    <section id="loading-screen" aria-hidden="true"><div class="loader"></div></section>
+    <section id="loading-screen" aria-hidden="true">
+      <div class="loader"></div>
+      <p class="loader-label">Loading space</p>
+    </section>
 
     <script type="module" src="/src/main.js"></script>
   </body>
