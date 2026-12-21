@@ -116,7 +116,7 @@ and `rock_*`). To change their look, edit and rerun
 ## Press kit
 
 The little red heart beside the moon is a download link for the EPK
-(`public/downloads/Felish-EPK-2026.pdf`, set in `EPK` in `src/config.js`).
+(`public/downloads/Felish-EPK-2027.pdf`, set in `EPK` in `src/config.js`).
 To update the press kit, replace that PDF (or point `EPK.url` at a new file).
 
 ## Moon texture
