@@ -107,8 +107,8 @@ export const SPOTIFY_EMBED = "https://open.spotify.com/embed/artist/7jNi5RJPShMZ
 
 // Press kit download: the red heart floating beside the moon in space.
 export const EPK = {
-  url: "/downloads/Felish-EPK-2026.pdf",
-  fileName: "Felish-EPK-2026.pdf",
+  url: "/downloads/Felish-EPK-2027.pdf",
+  fileName: "Felish-EPK-2027.pdf",
   label: "Press kit",
   panelLabel: "Felish EPK", // the small panel in the top corner
 };
