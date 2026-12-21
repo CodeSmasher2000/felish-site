@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#6b727d" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="miter">
+  <!-- The FELISH badge: a ring with "F Ǝ" over "LISH" in thin grey lines. -->
+  <circle cx="50" cy="50" r="48.6" stroke-width="1.5"/>
+  <!-- F -->
+  <path d="M38.6 41.5V27.85H47.4M38.6 34.4H46"/>
+  <!-- Ǝ (a mirrored E) -->
+  <path d="M57.6 27.85H66.3V40.65H57.6M58.8 34.4H66.3"/>
+  <!-- L -->
+  <path d="M26.6 52.3V65.8H34.8"/>
+  <!-- I -->
+  <path d="M43.2 52.3V66.65"/>
+  <!-- S -->
+  <path d="M60.3 55.3C59.7 53.4 58.3 52.7 56.4 52.7C54.1 52.7 52.6 54 52.6 55.9C52.6 57.9 54.3 58.7 56.5 59.4C58.9 60.1 60.6 61.1 60.6 63.4C60.6 65.5 59 66.8 56.5 66.8C54.3 66.8 52.7 65.8 52.1 63.8"/>
+  <!-- H -->
+  <path d="M68.4 52.3V66.65M76.8 52.3V66.65M68.4 59.3H76.8"/>
+</svg>

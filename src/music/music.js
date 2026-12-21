@@ -25,7 +25,6 @@ const LOGOS = {
   tidal: `<g fill="#000"><path d="M6 6l3 3-3 3-3-3z"/><path d="M12 6l3 3-3 3-3-3z"/><path d="M18 6l3 3-3 3-3-3z"/><path d="M12 12l3 3-3 3-3-3z"/></g>`,
 };
 
-document.querySelector(".music-home").textContent = ARTIST.name;
 
 document.getElementById("title").textContent = `${ARTIST.name} – ${MUSIC_PAGE.title}`;
 
