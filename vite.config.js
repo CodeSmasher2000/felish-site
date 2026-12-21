@@ -16,6 +16,18 @@ export default defineConfig({
         space: page("./space.html"),
         music: page("./music.html"),
       },
+      output: {
+        // three.js goes in its own files. It only changes when three is
+        // upgraded, so visitors' browsers keep it cached across site updates
+        // and only download the (small) site code again.
+        manualChunks(id) {
+          if (!id.includes("node_modules/three/")) return;
+          if (id.includes("lil-gui")) return; // debug panel only, stays lazy
+          return id.includes("/examples/") ? "three-addons" : "three";
+        },
+      },
     },
+    // The three.js core is one ~500 kB library that can't be split further.
+    chunkSizeWarningLimit: 600,
   },
 });
